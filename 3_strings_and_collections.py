@@ -519,11 +519,11 @@ Start with an empty list. Loop through the numbers and `append` each one only if
 """
 
 roll_numbers = [105, 101, 103, 101, 108, 105, 110]
-new_list = []
+nl = []
 for i in roll_numbers:
-  if i not in new_list:
-    new_list.append(i)
-print(new_list)
+  if i not in nl:
+    nl.append(i)
+print(nl)
 
 """### Exercise 6: Even and odd lists
 Using a list comprehension, make one list of the **even** numbers and one of the **odd** numbers from 1 to 20.
@@ -550,10 +550,10 @@ Use the names as keys. `.get(name, "Not found")` returns the default when the na
 """
 
 phone_book = {
-    "Asha": "9876543210",
-    "Ravi": "9876543211",
-    "Kiran": "9876543212",
-    "Meena": "9876543213"
+    "Arun": "9876543210",
+    "Aarvind": "9876543211",
+    "Aadhitya": "9876543212",
+    "Akash": "9876543213"
 }
 
 name = input()
@@ -568,11 +568,11 @@ s = input().lower()
 words = s.split()
 freq = {}
 
-for word in words:
-    freq[word] = freq.get(word, 0) + 1
+for i in words:
+    freq[i] = freq.get(i, 0) + 1
 
-for word, count in freq.items():
-    print(word, count)
+for i, count in freq.items():
+    print(i, count)
 
 """### Exercise 9: Common subjects
 Two students chose electives: `a = {"Python", "AI", "Drones", "Robotics"}` and `b = {"AI", "IoT", "Python", "Design"}`. Print the electives they share, all electives chosen by either, and those chosen only by student `a`.

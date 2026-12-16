@@ -568,12 +568,12 @@ def count_vowels(text):
   c=0
   for i in text.lower():
     if i in "aeiou":
-      c+= 1
+      c+=1
   return c
+print(count_vowels("apple"))
+print(count_vowels("elephant"))
+print(count_vowels("orange"))
 
-print(count_vowels("Hello World"))
-print(count_vowels("Python Programming"))
-print(count_vowels("Artificial Intelligence"))
 
 """### Exercise 5: List statistics
 Write a function `summary(numbers)` that **returns** the minimum, maximum and average. Call it on `[23, 45, 12, 67, 34, 89]` and print the three values.
@@ -586,10 +586,8 @@ Return three values separated by commas, and unpack them with `lo, hi, avg = sum
 """
 
 def summary(numbers):
-  avg = sum(numbers)/len(numbers)
-  return min(numbers), max(numbers), avg
-
-n = [23, 45, 12, 67, 34, 89]
+  return min(numbers), max(numbers), sum(numbers)/len(numbers)
+n=[23, 45, 12, 67, 34, 89]
 print(summary(n))
 
 """### Exercise 6: Dice roller
@@ -627,19 +625,19 @@ Use mode `"w"` for the first three tasks, `"a"` for the fourth, and `enumerate(f
 </details>
 """
 
-with open("todo.txt", "w") as f:
-    f.write("Study Python\n")
-    f.write("Complete exercises\n")
-    f.write("Revise lessons\n")
+with open("todo.txt","w") as f:
+  f.write("Task1\n")
+  f.write("Task2\n")
+  f.write("Task3\n")
 
-with open("todo.txt", "a") as f:
-    f.write("Practice coding\n")
+with open("todo.txt","a") as f:
+  f.write("Task4")
 
-with open("todo.txt", "r") as f:
-    tasks = f.readlines()
+with open("todo.txt","r") as f:
+  t = f.readlines()
 
-for i, task in enumerate(tasks, 1):
-    print(i, task.strip())
+for i,n in enumerate(t,1):
+  print(i,n.strip())
 
 """### Exercise 8: Safe number input
 Write a function `get_number(prompt)` that keeps asking until the user types a valid number (use `try/except ValueError`) and returns it as a `float`. Use it to read two numbers and print their sum.
@@ -654,7 +652,7 @@ Use `while True:` with `try: return float(input(prompt))` and `except ValueError
 def get_number(prompt):
     while True:
         try:
-            return float(input(prompt))
+            return float(input())
         except ValueError:
             print("Enter a valid number")
 
@@ -731,35 +729,35 @@ Store questions as keys and answers (in lower case) as values. In `ask()`, retur
 """
 
 questions = {
-    "What does AI stand for?": "artificial intelligence",
-    "Which language are we learning?": "python",
-    "What does CPU stand for?": "central processing unit",
-    "What is the brain of a computer?": "cpu",
-    "What does RAM stand for?": "random access memory"
+    "What is the chemical symbol for gold?": "au",
+    "Which instrument measures air pressure?": "barometer",
+    "What is the process of water changing into vapour?": "evaporation",
+    "Which is the smallest prime number?": "two",
+    "What is the nearest star to Earth?": "sun"
 }
 
 def ask(question, answer):
     reply = input(question + " ")
     return reply.strip().lower() == answer
 
-score = 0
+s = 0
 
 for q, a in questions.items():
     if ask(q, a):
         print("Correct!")
-        score += 1
+        s += 1
     else:
         print("Wrong!")
 
 name = input("Enter your name: ")
 
 with open("scores.txt", "a") as f:
-    f.write(f"{name}: {score}/5\n")
-print("Score:", score)
+    f.write(f"{name}: {s}\n")
+print("Score:", s)
 
-if score == 5:
+if s == 5:
     print("Excellent")
-elif score >= 3:
+elif s >= 3:
     print("Good")
 else:
     print("Keep practising")
